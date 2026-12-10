@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d13">
+  <meta name="description" content="B3SK4R: security research, network infrastructure, and agentic AI.">
+  <title>B3SK4R / Live Signal</title>
+  <style>
+    :root{color-scheme:dark;--bg:#080d13;--panel:#101822;--line:#344655;--text:#e9eef2;--muted:#a9bac6;--cyan:#a7d8d9;--lav:#c8bfd1}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(circle at 50% -20%,#172734 0,transparent 52%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+    button,input{font:inherit}
+    a{color:inherit}
+    .page{max-width:1340px;margin:auto;padding:28px clamp(18px,4vw,48px) 60px}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:56px}
+    .brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font:700 14px/1.2 Consolas,"Courier New",monospace;letter-spacing:.13em}
+    .brand .glyph{color:var(--cyan);font-size:20px}
+    .toplinks{display:flex;flex-wrap:wrap;gap:18px;color:var(--muted);font:12px Consolas,"Courier New",monospace;text-transform:uppercase;letter-spacing:.09em}
+    .toplinks a{text-decoration:none}.toplinks a:hover{color:var(--cyan)}
+    .hero-head{max-width:800px;margin:0 auto 28px;text-align:center}
+    .eyebrow{display:flex;align-items:center;justify-content:center;gap:9px;color:var(--cyan);font:12px Consolas,"Courier New",monospace;letter-spacing:.18em;text-transform:uppercase}
+    .beacon{width:7px;height:7px;border-radius:50%;background:#a7d8d9;box-shadow:0 0 16px #a7d8d9}
+    h1{margin:17px 0 10px;font-size:clamp(35px,6vw,68px);line-height:1.04;letter-spacing:-.05em}
+    .hero-head p{margin:0;color:var(--muted);font-size:clamp(15px,2vw,18px)}
+    .screen{border:1px solid #536a7b;border-radius:14px;overflow:hidden;background:#0d141e;box-shadow:0 32px 80px #0008,0 0 0 1px #dce5ee08}
+    #scene{display:block;width:100%;height:auto;aspect-ratio:1280/600;touch-action:pan-y}
+    .controls{display:flex;align-items:center;flex-wrap:wrap;gap:14px;padding:17px 20px;border-top:1px solid #3b5060;background:#111b26}
+    .controls button{padding:9px 14px;border:1px solid #5b7182;border-radius:7px;background:#1a2935;color:#e9f2f4;cursor:pointer;font:12px Consolas,"Courier New",monospace;letter-spacing:.06em;text-transform:uppercase}
+    .controls button:hover,.controls button:focus-visible{border-color:var(--cyan);background:#223744;outline:none}
+    .controls label{display:flex;align-items:center;gap:12px;margin-left:auto;color:var(--muted);font:12px Consolas,"Courier New",monospace;text-transform:uppercase;letter-spacing:.06em}
+    .controls input{width:120px;accent-color:var(--cyan)}
+    .hint{width:100%;margin:0;color:#8296a5;font:12px Consolas,"Courier New",monospace}
+    .section-title{margin:70px 0 18px;font:12px Consolas,"Courier New",monospace;letter-spacing:.18em;color:var(--cyan);text-transform:uppercase}
+    .tracks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .track{min-height:190px;padding:23px;border:1px solid var(--line);border-radius:11px;background:linear-gradient(145deg,#141f2b,#0d151e)}
+    .track .number{font:12px Consolas,"Courier New",monospace;color:#8aa2b3}
+    .track h2{margin:19px 0 9px;font-size:19px;letter-spacing:-.02em}
+    .track p{margin:0;color:var(--muted);font-size:14px}
+    .track:nth-child(2){border-top-color:#9bb9c0}.track:nth-child(3){border-top-color:#b3a5be}
+    footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px;margin-top:55px;padding-top:20px;border-top:1px solid var(--line);color:#8296a5;font:12px Consolas,"Courier New",monospace}
+    footer a{text-decoration:none;color:var(--lav)}footer a:hover{text-decoration:underline}
+    @media(max-width:720px){.topbar{margin-bottom:40px}.toplinks{gap:10px}.tracks{grid-template-columns:1fr}.track{min-height:auto}.controls label{margin-left:0;width:100%;justify-content:space-between}.controls input{flex:1;max-width:220px}h1{font-size:clamp(34px,9vw,54px)}}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <a class="brand" href="https://github.com/B3SK4RR" aria-label="B3SK4R GitHub profile"><span class="glyph">◆</span><span>B3SK4R / LAB</span></a>
+      <nav class="toplinks" aria-label="External links"><a href="https://github.com/B3SK4RR">GitHub</a><a href="https://github.com/B3SK4RR/mail-sender">Mail Sender ↗</a></nav>
+    </header>
+
+    <section aria-labelledby="hero-title">
+      <div class="hero-head">
+        <div class="eyebrow"><span class="beacon" aria-hidden="true"></span> Live signal / 0x1337</div>
+        <h1 id="hero-title">Building. Breaking. Learning.</h1>
+        <p>Security research · Network infrastructure · Agentic AI</p>
+      </div>
+      <div class="screen">
+        <canvas id="scene" width="1280" height="600" aria-label="Animated B3SK4R pixel art with falling code and vertical bleed">B3SK4R</canvas>
+        <div class="controls">
+          <button id="motion" type="button" aria-pressed="false">Pause motion</button>
+          <button id="pulse" type="button">Pulse signal</button>
+          <label for="density">Signal density <input id="density" type="range" min="20" max="100" value="65"></label>
+          <p class="hint" id="hint" aria-live="polite">Move your pointer across the signal. Space pauses; G sends a pulse.</p>
+        </div>
+      </div>
+    </section>
+
+    <p class="section-title">// Current frequencies</p>
+    <section class="tracks" aria-label="Areas of work">
+      <article class="track"><span class="number">01 / RESEARCH</span><h2>Security research</h2><p>CTF and HTB challenges, credential exposure, responsible disclosure, and reverse engineering.</p></article>
+      <article class="track"><span class="number">02 / INFRASTRUCTURE</span><h2>Connected systems</h2><p>Network infrastructure, radio, wardriving hardware, ESP32 mesh, and the tools around them.</p></article>
+      <article class="track"><span class="number">03 / ORCHESTRATION</span><h2>Agentic AI</h2><p>Coordinating workers, tracking state, and making long-running systems observable.</p></article>
+    </section>
+
+    <footer><span>B3SK4R // ALL CITY</span><span>Building, breaking &amp; learning</span><a href="https://github.com/B3SK4RR/B3SK4RR">View source ↗</a></footer>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

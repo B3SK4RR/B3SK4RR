@@ -1,4 +1,17 @@
-![Animated B3SK4R pixel-art banner with falling code and vertical bleed](assets/b3sk4r-banner.gif)
+```text
+█████    ██████    █████   ██  ██      ██    █████
+██  ██       ██   ██       ██ ██      ███    ██  ██
+██  ██       ██   ██       ████      ████    ██  ██
+█████     █████    ████    ███      ██ ██    █████
+██  ██       ██       ██   ████     ██████   ████
+██  ██       ██       ██   ██ ██       ██    ██ ██
+█████    ██████   █████    ██  ██      ██    ██  ██
+    │  │             │        │     │        │     │
+    ▒  ▒             ▒        ▒     ▒        ▒     ▒
+    ░  ░             ░        ░     ░        ░     ░
+```
+
+**[Enter the live signal →](https://b3sk4rr.github.io/B3SK4RR/)**
 
 ```text
 +--[ 01 / ABOUT ME ]-----------------------------------------+
