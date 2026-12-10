@@ -37,8 +37,8 @@ logo_ghost = Image.new("RGB", logo.size, (139, 173, 188))
 
 SECTIONS = (
     ("01 / WHOAMI", 408, ("security researcher", "network tinkerer", "tool builder")),
-    ("02 / BUILD", 640, ("tools for my own workflows", "mesh + radio hardware", "agent orchestration")),
-    ("03 / BREAK", 872, ("CTF + HTB challenges", "reverse engineering", "credential exposure research")),
+    ("02 / BUILD", 640, ("Anything",)),
+    ("03 / BREAK", 872, ("Everything",)),
 )
 
 
@@ -51,11 +51,14 @@ def pixel_title(value: str) -> Image.Image:
 
 titles = [(pixel_title(label.split(" / ")[1]), y) for label, y, _ in SECTIONS]
 rng = random.Random(1337)
+STREAM_TOP, STREAM_BOTTOM = 76, 1080
+STREAM_HEIGHT = STREAM_BOTTOM - STREAM_TOP
 particles = []
-for top, height, count in ((80, 295, 64), (420, 188, 19), (652, 188, 19), (884, 188, 19)):
-    for _ in range(count):
-        x = rng.choice((rng.randint(55, 110), rng.randint(820, 940))) if top == 80 else rng.randint(710, 935)
-        particles.append((x, top, height, rng.randint(0, height - 1), rng.choice("01.*"), rng.randint(10, 14)))
+for _ in range(72):
+    # One uninterrupted coordinate system from the banner to the last row.
+    x = rng.choice((rng.randint(58, 112), rng.randint(365, 435), rng.randint(713, 940)))
+    particles.append((x, rng.randrange(STREAM_HEIGHT), rng.randint(4, 9),
+                      tuple(rng.choice("01.*") for _ in range(9)), rng.randint(10, 14)))
 drips = [(rng.randint(134, 865), rng.randint(300, 330), rng.randint(15, 58), rng.randint(0, FRAMES - 1)) for _ in range(90)]
 
 
@@ -74,17 +77,21 @@ def base_layer() -> Image.Image:
     draw.line((975, 1095, 934, 1095), fill=(194, 175, 201), width=3)
     draw.line((45, 80, 45, 1079), fill=(65, 88, 106), width=1)
     draw.line((955, 80, 955, 1079), fill=(83, 82, 102), width=1)
+    return image
+
+
+def draw_labels(image: Image.Image) -> None:
+    draw = ImageDraw.Draw(image)
     draw.text((49, 42), "●  TAG://B3SK4R", font=FONT_16, fill=(168, 212, 215))
     draw.text((711, 42), "ALL CITY  ::  0x1337", font=FONT_16, fill=(185, 201, 216))
     draw.text((125, 357), "SECURITY RESEARCH  ::  NETWORK INFRASTRUCTURE  ::  AGENTIC AI", font=FONT_14, fill=(197, 208, 220))
     for label, y, lines in SECTIONS:
         draw.text((67, y + 15), label, font=FONT_14, fill=(162, 206, 211))
         for i, line in enumerate(lines):
-            draw.text((477, y + 77 + i * 31), f"> {line}", font=FONT_18, fill=(208, 218, 227))
-        draw.text((72, y + 193), "// building, breaking & learning", font=FONT_12, fill=(137, 161, 179))
+            line_y = y + (77 if len(lines) > 1 else 109) + i * 31
+            draw.text((477, line_y), f"> {line}", font=FONT_18, fill=(208, 218, 227))
     draw.text((55, 1084), "B3SK4R  /  SIGNAL FOUND", font=FONT_12, fill=(157, 181, 194))
     draw.text((798, 1084), "[ was here * ]", font=FONT_12, fill=(185, 174, 193))
-    return image
 
 
 background = base_layer()
@@ -94,14 +101,20 @@ for index in range(FRAMES):
     image = background.copy()
     draw = ImageDraw.Draw(image)
 
-    # Each stream travels exactly one field height per cycle. The edge fade
-    # makes the wrap invisible, including between the final and first frame.
-    for x, top, height, seed, char, size in particles:
-        y = top + ((seed + index * height / FRAMES) % height)
-        fade = max(0, min(1, (y - top) / 22, (top + height - y) / 22))
-        shade = round(20 + fade * 117)
+    # Every stream crosses the entire image. A stream returns to its starting
+    # position after exactly one cycle; the top and bottom fade hide the wrap.
+    for x, seed, length, chars, size in particles:
         font = ImageFont.truetype(str(FONT_PATH), size)
-        draw.text((x, y), char, font=font, fill=(shade, min(255, shade + 12), min(255, shade + 22)))
+        head = seed + index * STREAM_HEIGHT / FRAMES
+        for step in range(length):
+            y = STREAM_TOP + ((head - step * 18) % STREAM_HEIGHT)
+            edge_fade = max(0, min(1, (y - STREAM_TOP) / 52, (STREAM_BOTTOM - y) / 52))
+            trail_fade = 1 - step / length
+            shade = round(20 + edge_fade * trail_fade * 125)
+            draw.text((x, y), chars[step], font=font,
+                      fill=(shade, min(255, shade + 12), min(255, shade + 22)))
+
+    draw_labels(image)
 
     bob = round(3 * math.sin(phase))
     ghost_alpha = ImageChops.multiply(logo_alpha, Image.new("L", logo.size, 30))

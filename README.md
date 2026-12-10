@@ -10,13 +10,13 @@ I explore security research, networks, and the systems behind them. I like learn
 <details>
 <summary><strong>BUILD · open workbench</strong></summary>
 
-Tools for my own workflows, desktop interfaces, network and radio experiments, and agentic AI. I care about useful controls, observable behavior, and setups I can reproduce.
+Anything
 
 </details>
 
 <details>
-<summary><strong>BREAK · open research log</strong></summary>
+<summary><strong>BREAK · Everything</strong></summary>
 
-CTF and HTB challenges, reverse engineering, and finding where assumptions fail. I document what I learn and handle sensitive findings responsibly.
+Everything
 
 </details>
