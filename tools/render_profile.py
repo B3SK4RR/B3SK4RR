@@ -16,7 +16,7 @@ ASSETS = ROOT / "assets"
 SOURCE = ASSETS / "b3sk4r-logo.png"
 TARGET = ASSETS / "profile.gif"
 WIDTH, HEIGHT = 1000, 1120
-FRAMES = 48
+FRAMES = 72
 FRAME_MS = 60
 
 FONT_PATH = Path("C:/Windows/Fonts/consola.ttf")
@@ -54,9 +54,8 @@ rng = random.Random(1337)
 STREAM_TOP, STREAM_BOTTOM = 76, 1080
 STREAM_HEIGHT = STREAM_BOTTOM - STREAM_TOP
 particles = []
-for _ in range(72):
-    # One uninterrupted coordinate system from the banner to the last row.
-    x = rng.choice((rng.randint(58, 112), rng.randint(365, 435), rng.randint(713, 940)))
+for x in rng.sample(range(58, 942, 12), 64):
+    # Spread the uninterrupted streams across the full width of the panel.
     particles.append((x, rng.randrange(STREAM_HEIGHT), rng.randint(4, 9),
                       tuple(rng.choice("01.*") for _ in range(9)), rng.randint(10, 14)))
 drips = [(rng.randint(134, 865), rng.randint(300, 330), rng.randint(15, 58), rng.randint(0, FRAMES - 1)) for _ in range(90)]
@@ -84,12 +83,15 @@ def draw_labels(image: Image.Image) -> None:
     draw = ImageDraw.Draw(image)
     draw.text((49, 42), "●  TAG://B3SK4R", font=FONT_16, fill=(168, 212, 215))
     draw.text((711, 42), "ALL CITY  ::  0x1337", font=FONT_16, fill=(185, 201, 216))
-    draw.text((125, 357), "SECURITY RESEARCH  ::  NETWORK INFRASTRUCTURE  ::  AGENTIC AI", font=FONT_14, fill=(197, 208, 220))
+    draw.text((125, 357), "SECURITY RESEARCH  ::  NETWORK INFRASTRUCTURE  ::  AGENTIC AI",
+              font=FONT_14, fill=(197, 208, 220), stroke_width=2, stroke_fill=(13, 20, 30))
     for label, y, lines in SECTIONS:
-        draw.text((67, y + 15), label, font=FONT_14, fill=(162, 206, 211))
+        draw.text((67, y + 15), label, font=FONT_14, fill=(162, 206, 211),
+                  stroke_width=2, stroke_fill=(13, 20, 30))
         for i, line in enumerate(lines):
             line_y = y + (77 if len(lines) > 1 else 109) + i * 31
-            draw.text((477, line_y), f"> {line}", font=FONT_18, fill=(208, 218, 227))
+            draw.text((477, line_y), f"> {line}", font=FONT_18, fill=(208, 218, 227),
+                      stroke_width=2, stroke_fill=(13, 20, 30))
     draw.text((55, 1084), "B3SK4R  /  SIGNAL FOUND", font=FONT_12, fill=(157, 181, 194))
     draw.text((798, 1084), "[ was here * ]", font=FONT_12, fill=(185, 174, 193))
 
@@ -110,7 +112,7 @@ for index in range(FRAMES):
             y = STREAM_TOP + ((head - step * 18) % STREAM_HEIGHT)
             edge_fade = max(0, min(1, (y - STREAM_TOP) / 52, (STREAM_BOTTOM - y) / 52))
             trail_fade = 1 - step / length
-            shade = round(20 + edge_fade * trail_fade * 125)
+            shade = round(18 + edge_fade * trail_fade * 90)
             draw.text((x, y), chars[step], font=font,
                       fill=(shade, min(255, shade + 12), min(255, shade + 22)))
 
