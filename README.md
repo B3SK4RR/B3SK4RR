@@ -1,40 +1,56 @@
-```text
-█████    ██████    █████   ██  ██      ██    █████
-██  ██       ██   ██       ██ ██      ███    ██  ██
-██  ██       ██   ██       ████      ████    ██  ██
-█████     █████    ████    ███      ██ ██    █████
-██  ██       ██       ██   ████     ██████   ████
-██  ██       ██       ██   ██ ██       ██    ██ ██
-█████    ██████   █████    ██  ██      ██    ██  ██
-    │  │             │        │     │        │     │
-    ▒  ▒             ▒        ▒     ▒        ▒     ▒
-    ░  ░             ░        ░     ░        ░     ░
-```
-
-**[Enter the live signal →](https://b3sk4rr.github.io/B3SK4RR/)**
+![B3SK4R pixel-art banner with falling code and vertical bleed](assets/b3sk4r-banner.gif)
 
 ```text
-+--[ 01 / ABOUT ME ]-----------------------------------------+
-|  B3SK4R  ::  security research / network infrastructure    |
-|             agentic AI / building, breaking & learning     |
-|                                                            |
-|  I explore how systems work, where they bend, and how      |
-|  to build useful tools around what I learn.                |
-+------------------------------------------------------------+
+> signal found: B3SK4R
+> security research :: network infrastructure :: agentic AI
+> building / breaking / learning
 ```
 
-### Current signal
+**[WHOAMI](#whoami)**  ·  **[BUILD](#build)**  ·  **[BREAK](#break)**
+
+## WHOAMI
+
+![WHOAMI in grayscale pixel art with falling code](assets/whoami.gif)
+
+<details open>
+<summary><strong>Open identity file</strong></summary>
 
 ```text
-     .       *          .          *       .
-  [ security ] ---- [ networks ] ---- [ agents ]
-     *       .          *          .       *
+$ whoami
+B3SK4R  // security researcher, network tinkerer, tool builder
 ```
+
+I explore how systems work, where they bend, and how to build useful tools around what I learn. My work sits between security research, connected hardware, and agent orchestration.
+
+</details>
+
+## BUILD
+
+![BUILD in grayscale pixel art with vertical bleed](assets/build.gif)
 
 <details>
-<summary><strong>Security research</strong> · CTF, HTB, credential exposure</summary>
+<summary><strong>Open build log</strong></summary>
 
-I work through security challenges, investigate exposed credentials, and document the path from an observation to a finding. Responsible disclosure and reverse engineering are part of that work when the evidence and publication status allow it.
+I like building desktop tools, network and radio hardware, ESP32 mesh experiments, and systems that coordinate multiple agents. The details matter: useful interfaces, observable behavior, and a setup someone else can reproduce.
+
+**[Mail Sender](https://github.com/B3SK4RR/mail-sender)** is a desktop app for sending individual plain-text emails. It supports CSV/XLSX recipient lists, recipient-specific text, multiple attachments, Gmail, and custom SMTP delivery.
+
+```text
+  input ──> build ──> test ──> ship
+             ↑              │
+             └── learn ─────┘
+```
+
+</details>
+
+## BREAK
+
+![BREAK in grayscale pixel art with signal noise](assets/break.gif)
+
+<details>
+<summary><strong>Open research log</strong></summary>
+
+I like CTF and HTB challenges, reverse engineering, credential exposure research, and tracing a finding back to evidence. Responsible disclosures stay private until they can be shared safely.
 
 ```text
 [ recon ]──>[ test ]──>[ evidence ]──>[ write-up ]
@@ -43,58 +59,19 @@ I work through security challenges, investigate exposed credentials, and documen
 </details>
 
 <details>
-<summary><strong>Network infrastructure</strong> · radio, mesh, hardware</summary>
-
-I experiment with network infrastructure, wardriving hardware, ESP32 mesh devices, enclosures, and the software that ties them together.
+<summary><strong>Open the control room</strong></summary>
 
 ```text
-   node A ─── node B
-      ╲       ╱
-       ─ gateway ─
-```
-
-</details>
-
-<details>
-<summary><strong>Agentic AI</strong> · orchestration, state, observability</summary>
-
-I build and study agent orchestration: how multiple workers coordinate, how state survives a long-running task, and how to see what the system is actually doing.
-
-```text
-  input ──> orchestrator ──┬──> worker
-                          ├──> worker
-                          └──> review ──> result
-```
-
-</details>
-
-### What I'm building
-
-**[Mail Sender](https://github.com/B3SK4RR/mail-sender)** — a desktop app for sending individual plain-text emails. It supports CSV/XLSX recipient lists, recipient-specific text, multiple attachments, Gmail, and custom SMTP delivery.
-
-```text
-+--[ 02 / BUILD LOG ]----------------------------------------+
-|  PROJECT  : mail-sender                                    |
-|  INPUT    : CSV / XLSX  ->  recipient-specific text        |
-|  OUTPUT   : Gmail / custom SMTP  +  attachments            |
-|  STATUS   : building / breaking / learning                 |
-+------------------------------------------------------------+
-```
-
-### The control room
-
-```text
-+--[ 03 / AGENT SHIFT ]--------------------------------------+
-|                                                            |
++--[ AGENT SHIFT ]---------------------------------------------+
 |   [01] [02] [03] [04] [05]    ::    research / build       |
-|                 \  |  /                                    |
-|               [ B3SK4R ]  <---  [ CHIP BAG ]               |
-|                 /  |  \                                    |
-|   [06] [07] [08] [09] [10]    ::    test / ship / repeat   |
-|                                                            |
-|   10 agents on duty. Human operator on snack break.        |
-+------------------------------------------------------------+
+|                 \  |  /                                     |
+|               [ B3SK4R ]  <---  [ CHIP BAG ]                |
+|                 /  |  \                                     |
+|   [06] [07] [08] [09] [10]    ::    test / ship / repeat    |
++--------------------------------------------------------------+
 ```
+
+</details>
 
 ```text
   .      *          .          *      .
