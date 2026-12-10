@@ -38,11 +38,11 @@
 |                                                            |
 |   [01] [02] [03] [04] [05]    ::    research / build       |
 |                 \  |  /                                    |
-|               [ B3SK4R ]  <---  [ McFlurry ]               |
+|               [ B3SK4R ]  <---  [ CHIP BAG ]               |
 |                 /  |  \                                    |
 |   [06] [07] [08] [09] [10]    ::    test / ship / repeat   |
 |                                                            |
-|   10 agents on duty. Human operator on ice-cream break.    |
+|   10 agents on duty. Human operator on snack break.        |
 +------------------------------------------------------------+
 ```
 
